@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Healing Journal ❤️</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --paper-color: #fdfbf7;
+            --accent-color: #ff7675;
+            --text-color: #2d3436;
+            --secondary-text: #636e72;
+            --bg-gradient-1: #a18cd1;
+            --bg-gradient-2: #fbc2eb;
+        }
+
+        body {
+            background: linear-gradient(120deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Particles */
+        .bg-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .bg-circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .bg-circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bg-circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .bg-circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .bg-circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .bg-circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .bg-circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Journal Card */
+        .journal-book {
+            background-color: var(--paper-color);
+            width: 100%;
+            max-width: 950px;
+            min-height: 600px;
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: 
+                -5px 10px 20px rgba(0,0,0,0.1), /* Drop shadow */
+                inset 20px 0 50px rgba(0,0,0,0.05), /* Spine shadow */
+                0 0 0 5px rgba(255,255,255,0.2); /* Outer glow */
+            display: flex;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* Class to reverse layout for variety on Desktop */
+        .journal-book.reverse-layout {
+            flex-direction: row-reverse;
+            border-radius: 20px 10px 10px 20px;
+            box-shadow: 
+                5px 10px 20px rgba(0,0,0,0.1), 
+                inset -20px 0 50px rgba(0,0,0,0.05),
+                0 0 0 5px rgba(255,255,255,0.2);
+        }
+
+        /* Left Side (Image - Polaroid Style) */
+        .journal-left {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(#dfe6e9 1px, transparent 1px);
+            background-size: 20px 20px; /* Dot grid pattern */
+            position: relative;
+            min-height: 400px;
+        }
+
+        .polaroid-frame {
+            background: #fff;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 100%;
+            width: 300px;
+            position: relative;
+        }
+        
+        .polaroid-frame:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 2;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            filter: sepia(15%) contrast(95%); /* Vintage feel */
+            border: 1px solid #eee;
+        }
+        
+        .polaroid-caption {
+            font-family: 'Patrick Hand', cursive;
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+            font-size: 1.3rem;
+            line-height: 1.2;
+        }
+
+        /* Washi Tape Effect */
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 90px;
+            height: 25px;
+            background-color: rgba(255, 118, 117, 0.7);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            z-index: 3;
+            opacity: 0.8;
+        }
+
+        /* Right Side (Content) */
+        .journal-right {
+            flex: 1.3;
+            padding: 50px 50px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Date/Header Area */
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .journal-date {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.4rem;
+            color: var(--accent-color);
+        }
+
+        .step-counter {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #b2bec3;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Typography */
+        .step-title {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            line-height: 1.1;
+        }
+
+        .step-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--secondary-text);
+            margin-bottom: 30px;
+            background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 100% 2rem; /* Line paper effect */
+            line-height: 2rem; /* Match line height to bg size */
+            padding-top: 2px; /* Align text with lines */
+        }
+
+        /* Buttons */
+        .nav-buttons {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .btn-journal {
+            background: transparent;
+            border: 2px dashed #b2bec3;
+            color: #636e72;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-journal:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(255, 118, 117, 0.05);
+        }
+
+        .btn-journal-primary {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.3);
+        }
+        
+        .btn-journal-primary:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 118, 117, 0.5);
+        }
+
+        /* Animations */
+        .fade-slide {
+            animation: fadeSlide 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive Tweaks */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                align-items: flex-start; /* Better scrolling on small screens */
+            }
+
+            .journal-book {
+                flex-direction: column !important; /* Force column on mobile always */
+                min-height: auto;
+                max-width: 100%;
+                margin-top: 10px;
+                margin-bottom: 20px;
+                border-radius: 15px;
+            }
+
+            .journal-left {
+                padding: 30px 20px;
+                min-height: auto;
+                background-size: 15px 15px;
+            }
+
+            .polaroid-frame {
+                width: 260px; /* Slightly smaller for mobile */
+                padding: 10px 10px 35px 10px;
+            }
+            
+            .polaroid-frame img {
+                height: 220px;
+            }
+
+            .journal-right {
+                padding: 25px 25px 40px 25px;
+            }
+
+            .journal-header {
+                margin-bottom: 20px;
+            }
+
+            .step-title {
+                font-size: 1.8rem; /* Smaller title for mobile */
+                margin-bottom: 15px;
+            }
+
+            .step-text {
+                font-size: 1rem; /* Readable font size */
+                line-height: 1.8rem; /* Match new font size to line height */
+                background-size: 100% 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .btn-journal {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            /* Disable background heavy animation on mobile for performance */
+            .bg-circles li {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .polaroid-frame {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .step-title {
+                font-size: 1.6rem;
+            }
+            
+            .journal-right {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <ul class="bg-circles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <!-- Main Journal Container -->
+    <div class="journal-book" id="journalBook">
+        
+        <!-- Left Side: Image -->
+        <div class="journal-left">
+            <div class="polaroid-frame" id="polaroidFrame">
+                <div class="tape"></div>
+                <img id="stepImage" src="" alt="Memory">
+                <div class="polaroid-caption" id="imageCaption">Feeling...</div>
+            </div>
+        </div>
+
+        <!-- Right Side: Content -->
+        <div class="journal-right">
+            <div class="journal-header">
+                <div class="journal-date">Phase <span id="PhaseCounter">1</span></div>
+                <div class="step-counter" id="stepIndicator">Page 1 / 12</div>
+            </div>
+
+            <div id="contentBlock" class="fade-slide">
+                <h2 class="step-title" id="stepTitle">Title Here</h2>
+                <p class="step-text" id="stepText">Text here...</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-journal" id="prevBtn" onclick="prevStep()">
+                    <i class="fas fa-arrow-left me-2"></i> Peeche
+                </button>
+                <button class="btn btn-journal btn-journal-primary" id="nextBtn" onclick="nextStep()">
+                    Next Page <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        const steps = [
+            {
+                id: 1,
+                title: "Yeh Dard Bahut Gehra Lag Raha Hai",
+                text: "Bhai, dil tootne ka dard itna gehra hota hai ki saans bhi bhari lagti hai. Rona aaye toh rokna mat, yeh normal hai. Main samajhta hoon kitna heavy feel ho raha hoga. Tu akeli nahi hai isme.",
+                img: "1.jpg", // Sad woman in rain/window
+                caption: "It's okay to cry..."
+            },
+            {
+                id: 2,
+                title: "Phone Dekh Kar Dil Dhadak Jaata Hai",
+                text: "Notification aaye toh dil dhadak jaata hai, umeed aur darr dono saath. Yeh feeling bohot common hai abhi. Bas yeh jaan le ki yeh phase guzar jayega, lekin abhi jo feel ho raha hai woh valid hai.",
+                img: "2.jpg?q=80&w=600&auto=format&fit=crop", // Hands holding phone/Waiting
+                caption: "Waiting for a text..."
+            },
+            {
+                id: 3,
+                title: "Yaadein Aati Hain Bar Bar",
+                text: "Har chhoti cheez yaad dila deti hai usko – gaana, jagah, smell. Yeh dard wali yaadein abhi bohot tez hain. It's okay to miss. Tu jitna feel kar rahi hai, utna hi pyaar tha woh.",
+                img: "3.jpg?q=80&w=600&auto=format&fit=crop", // Nostalgic solo
+                caption: "Memories fade slowly"
+            },
+            {
+                id: 4,
+                title: "Khud Ko Blame Kar Rahi Hai",
+                text: "\"Kahin meri galti toh nahi thi?\" yeh soch raat bhar jagati hai. Dil tootne pe khud ko blame karna bohot aata hai. Par sun, tu ne jo kiya woh best tha us time. Be kind to yourself.",
+                img: "4.jpg?q=80&w=600&auto=format&fit=crop", // Reflection in mirror/water
+                caption: "You did your best"
+            },
+            {
+                id: 5,
+                title: "Akelapan Bahut Satata Hai",
+                text: "Bed pe let kar sochti hogi ki koi toh baat kare. Akelapan bohot bhaari lagta hai abhi. Par yaad rakh, tere paas log hain jo care karte hain, aur main bhi yahan hoon sunne ke liye. Hug bhej raha hoon virtually 🤗",
+                img: "5.jpg?q=80&w=600&auto=format&fit=crop", // Girl alone on bed/Deep thought
+                caption: "Sending virtual hugs"
+            },
+            {
+                id: 6,
+                title: "Chhoti Cheezein Rula Deti Hain",
+                text: "Ek cup chai peete hue ya blanket mein lipat kar bhi yaad aati hai. Yeh chhoti moments mein dard zyada feel hota hai. It's okay, bas saans le aur feel kar le. Time ke saath yeh soft ho jayega.",
+                img: "6.jpg?q=80&w=600&auto=format&fit=crop", // Coffee/Tea Cozy
+                caption: "Small moments hurt"
+            },
+            {
+                id: 7,
+                title: "Neend Nahi Aati",
+                text: "Raat bhar aankhein khuli, dimag ghumta rehta hai. Yeh bohot tough hai, par tu survive kar rahi hai har raat. Proud of you for that. Try to rest your eyes, even if you can't sleep.",
+                img: "7.jpg?q=80&w=600&auto=format&fit=crop", // Sleepless/Night
+                caption: "Long nights pass too"
+            },
+            {
+                id: 8,
+                title: "Future Soch Kar Darr Lagta Hai",
+                text: "\"Ab aage kya?\" yeh soch se ghabrahat hoti hai. It's completely normal to feel lost right now. Bas ek din ek baar mein jee le. Main yahan hoon har step pe.",
+                img: "8.jpg?q=80&w=600&auto=format&fit=crop", // Looking at horizon/fog
+                caption: "One Phase at a time"
+            },
+            {
+                id: 9,
+                title: "Khush Hone Mein Guilty Feel Hota Hai",
+                text: "Kabhi has bhi leti ho toh guilty feel hota hai. Par sun, khushi churana nahi hai – tu deserve karti hai moments of light even now. Thoda thoda allow kar khud ko smile karna.",
+                img: "9.jpg?q=80&w=600&auto=format&fit=crop", // Dog/Smile/Light
+                caption: "You deserve smiles"
+            },
+            {
+                id: 10,
+                title: "Unki Yaad Ab Bhi Fresh Hai",
+                text: "Unki awaaz, unka touch – sab abhi bhi itna clear. Yeh dard waqt ke saath fade hoga, lekin abhi jitna miss kar rahi hai woh pyaar ka proof hai.",
+                img: "10.jpg?q=80&w=600&auto=format&fit=crop", // Empty chair/Solitude
+                caption: "Love was real"
+            },
+            {
+                id: 11,
+                title: "Kabhi Kabhi Gussa Aata Hai",
+                text: "Gussa, sadness, sab mix hota hai. It's all part of grieving. No judgment here, bas samajh raha hoon. Gussa nikalna zaroori hai, andar mat rakhna.",
+                img: "11.pg?q=80&w=600&auto=format&fit=crop", // Stormy sky/Abstract
+                caption: "Feelings are valid"
+            },
+            {
+                id: 12,
+                title: "Tu Important Hai",
+                text: "Sabse zaroori – tu bohot important hai. Yeh dard tujhe define nahi karta. Jab mann kare, baat kar lena. Main yahan hoon, hamesha. Tere liye bohot pyaar aur sympathy ❤️",
+                img: "12.jpg?q=80&w=600&auto=format&fit=crop", // Sunrise/Hope/Open door
+                caption: "You matter mostly"
+            }
+        ];
+
+        let currentStepIndex = 0;
+
+        // Elements
+        const stepTitle = document.getElementById('stepTitle');
+        const stepText = document.getElementById('stepText');
+        const stepImage = document.getElementById('stepImage');
+        const imageCaption = document.getElementById('imageCaption');
+        const contentBlock = document.getElementById('contentBlock');
+        const stepIndicator = document.getElementById('stepIndicator');
+        const PhaseCounter = document.getElementById('PhaseCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const journalBook = document.getElementById('journalBook');
+        const polaroidFrame = document.getElementById('polaroidFrame');
+
+        function updateUI() {
+            const step = steps[currentStepIndex];
+
+            // 1. Text Animation Reset
+            contentBlock.classList.remove('fade-slide');
+            void contentBlock.offsetWidth; // Force Reflow
+            contentBlock.classList.add('fade-slide');
+
+            // 2. Set Content
+            stepTitle.textContent = step.title;
+            stepText.textContent = step.text;
+            stepImage.src = step.img;
+            imageCaption.textContent = step.caption;
+            
+            // 3. Update Indicators
+            stepIndicator.textContent = `PAGE ${currentStepIndex + 1} / ${steps.length}`;
+            PhaseCounter.textContent = currentStepIndex + 1;
+
+            // 4. Layout Variation (Zig-Zag on Desktop)
+            // On mobile, flex-direction is forced to column by CSS media query
+            if (currentStepIndex % 2 !== 0) {
+                journalBook.classList.add('reverse-layout');
+            } else {
+                journalBook.classList.remove('reverse-layout');
+            }
+
+            // 5. Random Polaroid Rotation for "Real" effect
+            const randomRotate = Math.floor(Math.random() * 6) - 3; // Random between -3 and 3
+            polaroidFrame.style.transform = `rotate(${randomRotate}deg)`;
+
+            // 6. Buttons
+            prevBtn.style.visibility = currentStepIndex === 0 ? 'hidden' : 'visible';
+            
+            if (currentStepIndex === steps.length - 1) {
+                nextBtn.innerHTML = '<i class="fas fa-redo me-2"></i> Phir Se Shuru Karein';
+            } else {
+                nextBtn.innerHTML = 'Next Page <i class="fas fa-arrow-right ms-2"></i>';
+            }
+        }
+
+        function nextStep() {
+            if (currentStepIndex < steps.length - 1) {
+                currentStepIndex++;
+                updateUI();
+                window.scrollTo(0, 0); // Scroll to top for mobile
+            } else {
+                currentStepIndex = 0;
+                updateUI();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function prevStep() {
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                updateUI();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Init
+        updateUI();
+
+    </script>
+</body>
+</html>
